@@ -3,7 +3,7 @@
 Wangchaohong Ke · East China University of Science and Technology, Shanghai, China  
 [kewangchaohong@gmail.com](mailto:kewangchaohong@gmail.com) · [ORCID 0009-0005-2875-719X](https://orcid.org/0009-0005-2875-719X)
 
-> **Lightweight Git Distribution**: This repository (`aaddbda/erdos64-cycles-bounds-lean`) contains all four manuscripts, `DEGREE41.md`, the Lean 4.36.0 proof module (`Sharp.lean`, `9/9` declarations), all C++17 & Python source code, and all summary/audit receipts (~3.3 MB). The **1.4 GB compressed raw DRAT proofs and degree-8 checkpoints** (956 files) are omitted from Git history to keep the repository fast and lightweight; full `drat-trim` replay requires the companion full archive. Zenodo DOI: `10.5281/zenodo.PENDING`.
+> **Lightweight Git Distribution**: This repository (`aaddbda/erdos64-cycles-bounds-lean`) contains all four manuscripts, `DEGREE41.md`, the Lean 4.36.0 proof module (`Sharp.lean`, `9/9` declarations), all C++17 & Python source code, and all summary/audit receipts (~3.3 MB). The **1.4 GB compressed raw DRAT proofs and degree-8 checkpoints** (956 files) are omitted from Git history to keep the repository fast and lightweight; full `drat-trim` replay requires the companion full archive. Zenodo Concept DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626237.svg)](https://doi.org/10.5281/zenodo.25626237) (`10.5281/zenodo.25626237`).
 
 ## What the evidence covers
 
