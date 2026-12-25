@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries Counterexamples with a Cut Vertex\\
+\large The one-exception variant of the Erd\H{o}s--Gy\'arf\'as problem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We verify through order 27 the version of the power-of-two cycle
+problem that allows one vertex to have degree below three. The check
+is a rooted enumeration. Consequently a connected counterexample
+to the original problem with a cut vertex has at least 55 vertices,
+and one with a bridge has at least 56. We also describe the equality
+conditions imposed by a cut vertex in a graph of minimum possible
+counterexample order. These bounds concern restricted classes.
+\end{abstract}
+
+\section{One exceptional vertex}
+A counterexample to the original problem \cite{eg} is a nonempty
+finite simple graph of minimum degree at least three without a cycle
+of length a power of two. Cycles need not be induced.
+Call a graph \emph{exceptional} if it avoids the same lengths, has a
+vertex of degree at least three and has at most one vertex of degree
+less than three. This is the obstruction in Conjecture 4.1 of
+Ducoffe and Dumitru \cite{dd}. Their Theorem 4.2 establishes the
+equivalence of the two existence questions by identifying vertices
+in two copies. We keep track of the orders in this construction.
+
+\begin{theorem}\label{one}
+Every exceptional graph has at least 28 vertices.
+\end{theorem}
+Suppose there is one of order at most 27. Choose one of least
+order and then fewest edges. It is connected by taking a component
+containing a vertex of degree at least three.
+A graph with minimum degree at least three is already excluded by
+the order-27 proof \cite{old}. An isolated vertex can be removed.
+Deleting a vertex of degree one leaves at most one vertex of degree
+below three and still leaves vertices of degree at least three.
+Consequently there is a unique vertex of degree two. No edge joins
+two vertices of degree at least four, since deleting such an edge
+preserves all degree conditions.
+
+Let $u$ have degree $d$ and let $a$ denote the number of edges in
+its neighbourhood. The exclusion of 4-cycles implies that these
+edges form a matching and that the neighbours have disjoint sets
+of neighbours outside the closed neighbourhood of $u$. Counting
+the latter sets, with a possible shortfall of one at the exceptional
+vertex, gives $n\ge1+d+2d-2a-1\ge 2d$.
+
+\newpage
+\section{Exhaustion of the rooted graphs}
+Fix the degree-two vertex at label zero. Maximize the upper triangle,
+in row order, over the remaining labels. Row zero joins vertices one
+and two. Unlike a search rooted at maximum degree, the search here
+allows both to have any degree from three to $\lfloor n/2\rfloor$.
+
+After completing the rows before $i$, let $[0,e)$ be the discovered
+vertices. If $i=e<n$ the graph cannot be connected. For row $i<e$
+choose its final degree within the bounds above and try subsets of
+the discovered vertices after $i$. Complete the degree by taking an
+initial segment of $[e,n)$. All undiscovered vertices have identical
+earlier columns, so this choice is forced in a maximum labelling.
+A neighbour of a completed vertex of degree at least four must
+finish at degree three. If row $i$ is to have degree at least four,
+each new neighbour must have current degree at most two.
+
+Among consecutive candidate columns identical on earlier rows the
+earlier one takes precedence. For two completed rows with the same
+first parent compare the two adjacency lists as bit vectors, in
+common column order omitting the two row labels. A first difference
+must favour the earlier row. Indeed the transposition fixes zero and
+the earlier member of each exchanged pair of entries occurs in that
+order in the upper triangle. These two tests keep a maximum labelling.
+
+One new edge cannot close a simple path of length three or seven.
+Two new edges of one row cannot join the row vertex to the endpoints
+of a simple path of length two or six avoiding that vertex.
+Newly discovered vertices cannot yet lie on a cycle. These tests
+exclude new 4- and 8-cycles. At a terminal graph search for a simple
+16-cycle starting at its smallest label, using only larger labels
+until the closing edge. No terminal graph survives this last test.
+This proves Theorem~\ref{one} subject to the enumeration.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Order & Parts & Calls & Terminal graphs\\
+\midrule
+4--21&18&4,430,562&0\\
+22&1&8,022,630&4\\
+23&1&25,096,132&50\\
+24&1&83,694,822&346\\
+25&1&296,234,387&5,144\\
+26&16&1,112,625,336&36,079\\
+27&48&4,419,884,503&211,566\\
+\bottomrule
+\end{tabular}
+\end{center}
+For orders 26 and 27 the parts use all residues of the zero-based
+visit index at row seven. Calls include repeated prefixes. Every
+terminal graph is reached after the split. As a control, omitting
+the length-16 test yields a graph on 22 vertices. Enumeration of
+pairs of internally disjoint half paths confirms a 16-cycle and
+the absence of 4- and 8-cycles.
+
+\newpage
+\section{Orders at a separator}
+\begin{theorem}\label{split}
+If exceptional graphs exist, let $\mu$ be their minimum order.
+The smallest orders of connected counterexamples to the original
+problem with a cut vertex and with a bridge are respectively
+$2\mu-1$ and $2\mu$. In particular they are at least 55 and 56.
+\end{theorem}
+\begin{proof}
+At a cut vertex $v$, each component of $G-v$ together with $v$
+induces an exceptional graph. Its vertices other than $v$ retain
+all their neighbours. Each component thus contributes at least
+$\mu-1$ vertices. At a bridge each side after deletion is itself
+exceptional, since only the endpoint loses an edge and every side
+has more than one vertex. This proves both lower bounds.
+
+For equality, take a connected exceptional graph of minimum order.
+As in Section 1 its minimum degree is at least two. Mark the
+degree-two vertex if present and otherwise mark any vertex. Take two
+disjoint copies. Identifying the marks as in \cite[Theorem 4.2]{dd}
+gives the cut vertex example. Adding a single edge between the marks
+instead gives the bridge example. In either construction all degrees
+are at least three and every simple cycle lies inside one copy.
+\end{proof}
+
+Suppose now that a counterexample of minimum order among \emph{all}
+counterexamples has a cut vertex. Its order must equal $2\mu-1$,
+since the construction gives an upper bound and Theorem~\ref{split}
+gives a lower bound. It has no bridge and the cut vertex separates
+exactly two components of $\mu-1$ vertices each. It has exactly two
+neighbours in each component. Fewer would give a bridge and more
+would give a smaller counterexample by keeping only that side and
+the cut vertex. There cannot be a second cut vertex, since deleting
+a vertex of either component would leave the other component and
+the first cut vertex together in a connected set of size $\mu$.
+
+Thus at order 41 a connected counterexample would be 2-connected.
+The general exclusion of order 41 remains open in this work.
+
+\section*{Data and Code Availability}
+Source code, papers, Lean lemmas, and receipts are archived at\\
+\url{https://github.com/aaddbda/erdos64-cycles-bounds-lean}\\
+(Zenodo DOI placeholder: \texttt{10.5281/zenodo.PENDING}).\\
+See \texttt{scripts/defect.cpp}, \texttt{scripts/defect.py} and
+\texttt{receipts/defect.json}. The proof uses C++ enumeration.
+AI assistants helped with the proof, verification code and drafting.
+
+\begin{thebibliography}{3}\small\raggedright
+\bibitem{eg} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
+\bibitem{dd} G. Ducoffe and B. Dumitru, \emph{Towards a more structured search for
+Erd\H{o}s--Gy\'arf\'as counter-examples}, \href{https://arxiv.org/abs/2609.28594}{arXiv:2609.28594} (2026).
+\bibitem{old} W. Ke, \emph{Power-of-Two Cycles Through Order 27},
+accompanying note and 277 refutations in \texttt{previous27/} (2026).
+\end{thebibliography}
+\end{document}

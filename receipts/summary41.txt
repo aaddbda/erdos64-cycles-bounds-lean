@@ -1,0 +1,2 @@
+PASS 55 direct DRAT proofs and 6 split DRAT proofs, 1236771676 raw proof bytes
+PASS 56 of 75 parameters at n=41. Remaining 19 have 4 <= d <= 8.

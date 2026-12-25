@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries Power-of-Two Cycles Through Order 27\\
+\large A finite certificate for Erd\H{o}s problem 64 and\\
+an independent octagon check for problem 982}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonempty simple graph on at most 27 vertices with minimum degree
+at least three contains a cycle of length 4, 8 or 16. We reduce the question
+to 277 Boolean formulas by deleting redundant edges and fixing the first
+neighbourhood of a maximum-degree vertex in a lexicographically maximal
+labelling. Every added cycle clause has a direct graph check. Each final
+formula has a checked DRAT refutation. A 24-vertex cubic control graph
+shows why the length 16 matters. Separately, we reproduce the four-distance
+bound for a convex octagon. A strict inequality for crossing diagonals
+eliminates all 1,933 local weak orders in three simultaneous rounds.
+\end{abstract}
+
+\section{A finite bound for power-of-two cycles}
+In problem 64 one asks whether every finite graph of minimum degree at
+least three contains a cycle of length a power of two \cite{p64}.
+All graphs here are nonempty, simple and undirected. Cycles need not be
+induced. Garcia \cite{garcia} established that order at most 23 forces a
+4- or 8-cycle and gave a construction showing the cutoff for these two
+lengths. We include the shorter range as a regression test.
+
+\begin{theorem}
+A counterexample to problem 64 has at least 28 vertices.
+\end{theorem}
+
+The argument combines a reduction proved below with exhaustive Boolean
+refutations. It does not decide whether a counterexample exists.
+The reduction, generation of the formulas and external DRAT verification
+are the trust boundary of this computation.
+
+\subsection{Reduction of the first two layers}
+If two adjacent vertices have degree at least four, remove their edge.
+Repeat until no such pair exists. This preserves the lower degree bound
+and cannot create a cycle. We allow disconnected graphs throughout.
+Maximize the upper triangle of the adjacency matrix, read row by row,
+lexicographically over all labellings, with $1>0$. Vertices are numbered
+from zero. Row zero starts with $d$ ones, where $d$ is the maximum
+degree. Otherwise moving a vertex of maximum degree to the front and
+putting its neighbours next would improve the word.
+
+\newpage
+\begin{lemma}
+In a reduced graph without a 4-cycle, each neighbour of vertex zero
+has degree three. The neighbourhood induces a matching with $a$ edges.
+In the maximal labelling these are the consecutive pairs
+$(1,2),\ldots,(2a-1,2a)$. Outside the closed neighbourhood, the children
+of the neighbours form consecutive disjoint blocks in parent order, of
+sizes one for the first $2a$ parents and two for the others.
+\end{lemma}
+\begin{proof}
+For $d=3$ the graph is cubic. For $d>3$ the deletion rule gives the
+degree claim. Two neighbours cannot have a common neighbour other than
+zero, by the 4-cycle condition. This gives the matching and disjointness.
+Among unassigned neighbours of zero, as long as a matching edge remains,
+its endpoints can occupy the next two positions with a one in the first
+available entry. Any other choice with a zero loses lexicographically.
+When each parent row reaches the outside vertices, its children must
+come first among the unused outside positions. These permutations
+preserve earlier rows because all unused vertices of each class agree
+there. Induction gives both assertions.
+\end{proof}
+
+Thus the cases are exactly the candidate triples
+\[
+  3\le d\le\lfloor(n-1)/2\rfloor,\quad
+  0\le a\le\lfloor d/2\rfloor,\quad
+  1+3d-2a\le n,\quad d=3\ \Longrightarrow\ 2\mid n.
+\]
+No triple exists below order eight. The formula fixes all edges incident
+to the first $d+1$ vertices and numbers unordered pairs from one in
+lexicographic order.
+
+\subsection{The remaining clauses}
+For every other vertex, sum its unfixed incident bits using unary prefix
+indicators. If $x$ is the next bit, threshold $j$ becomes
+$F'_j\leftrightarrow F_j\lor(x\land F_{j-1})$, with $F_0$ true and
+out-of-range positive thresholds false. Keep thresholds up to $d+1$
+minus the fixed degree. Require total degree in $[3,d]$ and forbid an
+edge with both endpoint degrees at least four.
+
+For each $i<j$, compare the two adjacency rows in increasing column
+order, omitting $i,j$. The first differing entry must favour $i$.
+Indeed these are the first possible changes under the transposition
+of $i,j$ in the upper-triangle word. For each pair of bits $l,r$, a
+previous strict win $p$ permits all choices. Require $p\lor l\lor\neg r$
+and allow the next win flag only if $p\lor(l\land\neg r)$ holds.
+The first $p$ is false. Setting the flags to the actual prefix wins
+satisfies these implications for every maximal labelling.
+
+\newpage
+\section{Certificates and controls}
+For every four vertices include the three clauses that forbid a 4-cycle.
+In an incremental loop, search tentative models for simple cycles of
+length eight, then sixteen. A found cycle contributes the disjunction of
+the negations of its edges. Substitute the fixed bits throughout.
+In checking a clause, reconstruct its edge set and verify its length,
+distinctness, connectivity, vertex degrees two, and consistency with
+fixed edges. These conditions alone make the cut valid. Missing a cycle
+during discovery could slow the search but cannot invalidate a checked
+refutation of this relaxation.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Order & Cases & 8-cuts & 16-cuts & DRAT bytes & Solve (s)\\
+\midrule
+4--19 &82&58,607&0&2,085,385&0.98\\
+20--23&80&325,011&0&39,575,726&25.95\\
+24&26&235,294&10,300&45,872,336&33.92\\
+25&27&306,656&7,600&94,115,920&97.55\\
+26&31&662,020&117,800&254,814,033&170.02\\
+27&31&862,454&165,500&463,457,187&531.57\\
+\midrule
+Total&277&2,450,042&301,200&899,920,587&860.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+The times sum individual elapsed times for the final nonincremental
+CaDiCaL runs before compression. They exclude discovery and proof
+checking. They are machine dependent. The generator rebuilds each
+formula from the triple and the checked cut list. CaDiCaL 2.1.2 supplies
+a binary DRAT proof and \texttt{drat-trim} checks it. Hashes bind both
+uncompressed artifacts to their audit records. The checker reports
+verification for every listed case. Consequently no candidate triple
+admits a counterexample. Together with the reduction this proves
+Theorem~1 for the stated orders.
+
+\paragraph{A positive control.}
+Remove the 16-cycle clauses for order 24 and continue separation of
+8-cycles. The file \texttt{control24.json} gives a cubic graph from this
+run. An independent Python routine enumerates pairs of internally
+disjoint paths with equal endpoints and length 2, 4 or 8. It excludes
+the first two lengths as half-cycles and finds, for instance, the cycle
+\[
+ (0,2,7,13,14,19,18,12,5,11,8,15,20,16,9,3,0).
+\]
+This also demonstrates the difference between the two forbidden-length
+sets at the first relevant order.
+
+\section{Octagons and problem 982}
+Here the question concerns the number of distinct distances seen from
+a single vertex of a convex polygon. Fishburn's sum bound for eight
+vertices is recorded in the problem survey \cite{oct}, which also
+links to a computational claim through order 13. The following is an
+independent check of a known special case.
+
+\newpage
+\begin{theorem}
+In a strictly convex octagon some vertex sees at least four distinct
+distances to the other seven vertices.
+\end{theorem}
+\begin{proof}
+Suppose each pin sees at most three distances. Rank its seven distances
+from zero upwards, allowing ties and no gaps. Store ranks in cyclic order
+after the pin. There are $1+(2^7-2)+(3^7-3\cdot2^7+3)=1933$ words.
+Let $X,Y$ occur in this order on either open arc from pin $A$ to pin $B$.
+The diagonals $AY$ and $XB$ meet inside the quadrilateral. Applying
+strict triangle inequalities through their intersection yields
+\[
+ |AY|+|XB|>|AX|+|YB|.
+\]
+Hence if $A$ ranks $Y$ no higher than $X$, then $B$ must rank $X$
+strictly higher than $Y$. Test all such ordered pairs on both arcs to
+define compatibility at each offset $b=1,\ldots,7$.
+
+Start with all words at every pin. At each round delete a word if at
+some offset it lacks a compatible word in the previous round. Rotation
+makes the domains identical at every pin. Every realizable assignment
+survives each round by induction. The following finite calculation,
+implemented by \texttt{octagon.py}, ends in the empty set.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Round&0&1&2&3\\
+\midrule
+Words per pin&1,933&134&10&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A second implementation in C++ directly enumerates compatible pairs
+and tries assignments without fixing reflections. Both implementations
+obtain $5568,42480,124856,175821,\allowbreak124856,42480,5568$ ordered pairs by
+offset and zero complete assignments.
+\end{proof}
+
+No assumptions on monotonicity of distances along the boundary are
+needed. The auxiliary continuous search is exploratory. It supplies
+no premise of the finite proof.
+
+\section*{Data and Code Availability}
+The accompanying archive contains the scripts, compressed cuts and
+proofs, verification records and octagon checks. The reserved text
+\texttt{10.5281/zenodo.PENDING} is a placeholder. No DOI is asserted.
+AI assistants helped with the derivations, implementation and drafting.
+
+\begin{thebibliography}{3}\small
+\bibitem{p64} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
+\bibitem{garcia} D. Garcia, \emph{Small graphs without power-of-two cycles},
+\href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686} (2026), Section 2.
+\bibitem{oct} Erd\H{o}s Problems, \href{https://erdosproblems.ai/wiki/problems/distance_problems/E0982}{Problem 982 survey}, reporting P. Fishburn,
+\emph{Distances in Convex Polygons} (1997), Theorem 2.1, and P. J. Lee's computation.
+\end{thebibliography}
+\end{document}

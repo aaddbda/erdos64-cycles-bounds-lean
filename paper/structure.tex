@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries Cubic Vertices in a Smallest Counterexample\\
+\large Two bounds for the Erd\H{o}s--Gy\'arf\'as problem}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a simple graph of minimum degree at least three avoids
+all cycles of power-of-two length. Choose such a graph of minimum
+order and then minimum size. Write $h$ for the number of vertices
+of degree at least four. We prove that its order is at least $3h+11$
+and that it has at most $2n-11$ edges. We refine a reduction of
+Ducoffe and Dumitru by enumerating sparse auxiliary graphs. The last
+38 parameter pairs are excluded by completing the incidences of the
+degree-three vertices. The checks use exact integer arithmetic.
+An additional computation at order 41 shows that at least 32 vertices
+would have degree three in a smallest counterexample of this order.
+\end{abstract}
+
+\section{Statement and minimality}
+We use finite nonempty simple undirected graphs. Cycles need not
+be induced. The Erd\H{o}s--Gy\'arf\'as problem \cite{p64} asks for
+a cycle of length a power of two whenever the minimum degree is at
+least three. Ducoffe and Dumitru \cite[Theorems 3.3, 3.7 and 5.1]{dd}
+give the bounds $m\le2n-2$, $n\ge3h+3$ and report verification
+through order 40. The following result uses only the weaker order
+bound $n\ge32$, independently checked in \cite{cert}.
+
+\begin{theorem}
+Suppose a counterexample exists. Choose one $G$ minimizing the
+number $n$ of vertices and then the number $m$ of edges.
+If $h$ vertices have degree at least four, then
+\[
+                 m\le2n-11,\qquad n\ge3h+11 .
+\]
+\end{theorem}
+At order 41 this gives $h\le10$. The additional test in Section~4
+excludes $h=10$ as well. Whether an order-41 counterexample exists
+remains open here.
+
+Every proper subgraph of $G$ is 2-degenerate, meaning that every
+nonempty subgraph of it has a vertex of degree at most two.
+Otherwise a smaller counterexample would exist. In particular
+the set $H$ of vertices of degree at least four is independent,
+by deleting any edge inside it.
+
+\newpage
+Let $L$ be the set of degree-three vertices. Each has a neighbour
+in $L$, since otherwise one could delete that vertex. Partition
+$L$ into $L_i$ according to the number $i=0,1,2$ of neighbours in
+$H$. Following \cite[Lemma 3.5]{dd}, put an edge on $H$ for each
+vertex in $L_2$, joining its two high neighbours. Call the resulting
+graph $J$. Parallel edges would give a 4-cycle in $G$, and a cycle
+in $J$ lifts to a cycle of twice its length in $G$. Hence $J$ is
+simple and avoids all power-of-two cycles. It is 2-degenerate
+by minimality, since $h<n$.
+
+\section{A finite bound on the number of edges}
+Write $\eta(F)=2|V(F)|-|E(F)|$ for a graph $F$.
+\begin{lemma}\label{peel}
+For any 2-degenerate graph $F$ without a 4- or an 8-cycle,
+$\eta(F)\ge 7$ at orders at least 11 and $\eta(F)\ge9$ at
+orders at least 16.
+\end{lemma}
+\begin{proof}
+Removing a vertex of degree at most two cannot increase $\eta$.
+It suffices to exclude $\eta\le6$ at order 11 and $\eta\le8$
+at order 16. Start at the empty graph and reverse a deletion
+order. Each new vertex is joined to zero, one or two earlier
+vertices, increasing $\eta$ by two, one or zero respectively.
+Do not exceed the chosen upper bound. For two neighbours disallow
+a simple path of length two or six between them in the current
+graph. Such a path is exactly what would close a new forbidden
+cycle through the added vertex.
+
+The check in \texttt{scripts/peel.cpp} selects a minimum-degree
+vertex for the last position, breaking ties by the lexicographically
+least sorted list of neighbour degrees. All ties remaining are
+allowed. Such a deletion order exists recursively in every graph
+being considered. With cap eight the counts for the largest
+three values of $\eta$ are given below. The first bound also has
+a direct check without the ordering test in \texttt{scripts/deficit.cpp}.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+Order & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+\midrule
+$\eta=6$ & 1026 & 0 & 0 & 0 & 0 & 0 & 0\\
+$\eta=7$ & 15381 & 22137 & 11406 & 1830 & 0 & 0 & 0\\
+$\eta=8$ & 34417 & 122868 & 252531 & 325899 & 217536 & 88242 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All smaller values have zero counts at these orders.
+\end{proof}
+
+\newpage
+Delete any degree-three vertex of $G$. The remaining graph has
+order at least 31 and is 2-degenerate. Lemma~\ref{peel} gives
+$m-3\le2(n-1)-9$, giving $m\le 2n-8$. We sharpen this in Section~5.
+
+\section{The remaining parameters}
+Write $s=n-3h$, $f=\eta(J)$ and $x=\sum_{v\in H}(d_v-4)$.
+Counting the edges incident to $H$ gives
+\begin{align*}
+ |L_2|&=2h-f,\quad |L_1|=4h+x-2|L_2|=2f+x,\\
+ |L_0|&=s-f-x,\qquad s\equiv x\pmod 2 .
+\end{align*}
+The parity follows from the degree sum. Suppose $s\le9$.
+Since $f\ge0$, we have $0\le x\le s-f$ and $f\le8$:
+the only possible issue is $s=f=9$, which would require $x=0$
+of the wrong parity. If $h\ge16$, Lemma~\ref{peel} gives a
+contradiction. If $11\le h\le15$, then $f\ge7$ and $s\ge8$
+by the same parity argument. If $h\le7$, then $n\ge32$ suffices.
+The remaining pairs are exactly
+\[
+\begin{array}{c|cccc}
+ h&8&9&10&11,\ldots,15\\ \hline
+ s&8,9&5,\ldots,9&2,\ldots,9&8,9
+\end{array}
+\]
+as a covering list (25 pairs, some with zero candidates).
+
+\subsection*{Generating the high vertices}
+For each pair generate $J$ as in the lemma with cap
+$s-(s\bmod2)$. Assign nonnegative integers $x_v$ of sum $x$,
+where $x$ has the stipulated parity and is at most $s-f$.
+Require $4+x_v\ge d_J(v)$. All assignments are tried on each
+retained graph. An optional ordering of the vertices by repeated
+neighbour colour counts helps remove duplicates. Only equality of
+the full adjacency matrices after reordering permits a duplicate
+to be skipped. Consequently the effectiveness of the ordering
+has no bearing on coverage.
+
+Subdivide every edge once to obtain the vertices of $L_2$.
+At $v\in H$ create $4+x_v-d_J(v)$ vertices of $L_1$ adjacent to
+$v$. Finally insert $s-f-x$ vertices of $L_0$. The only remaining
+choices are edges within $L$.
+
+\newpage
+\section{Completing the cubic vertices}
+Each vertex of $L_i$ requires $3-i$ further neighbours.
+Pick an unfinished vertex $u$ and try every possible unfinished
+non-neighbour $v\ne u$ in $L$. Give priority at the next step to
+the endpoints still unfinished. The following tests preserve a
+representative of any solution.
+\begin{itemize}
+\item Do not close a simple path of length 3, 7 or 15. At the
+very first step the last test may be omitted because the initial
+graph is bipartite with $u,v$ on the same side. It suffices to
+exclude completions avoiding these three cycle lengths, even at
+orders where a 32-cycle is possible.
+\item Among unused vertices of $L_1$ with the same high neighbour,
+or among unused vertices of $L_0$, one may skip a candidate if its
+immediate predecessor in that group is also unused and distinct
+from $u$. Such a swap preserves the partial graph and fixes $u$.
+Here unused means incident with no selected edge inside $L$.
+\item When a component of the partial graph on $L$ is finished,
+at least one vertex of $H$ must have two or more neighbours in it.
+Otherwise deleting that component leaves every high vertex with
+degree at least three, and every remaining low vertex is unaffected.
+This would give a smaller counterexample. The test can stop as
+soon as a repeated high neighbour or an unfinished vertex is seen.
+\end{itemize}
+These are necessary conditions only. Reaching a completed graph
+would interrupt the program for further analysis. The program
+\texttt{scripts/completion.cpp} exhausted all 85,822 assignments
+in 36,438,087 recursive calls without reaching any such graph.
+The 25 counts and their depth profiles are given in the archive.
+This proves $n\ge3h+10$.
+
+\subsection*{One more case at order 41}\label{ten}
+At order 41, equality in the next section's bound $n\ge3h+11$
+requires $h=10$ and $s=11$. We also tested this pair. Use exactly
+the completion procedure in Section~5 with
+$\eta(F)+\sum_v\max(0,d_F(v)-4)\le11$ in place of the cap on
+that sum. Here $x$ is odd, so $f\le10$ as before. Thus the partial
+deficiency cap remains 10. All 64 residue classes together give
+199,937 assignments and 875,932,096 calls. No completion survives.
+See \texttt{scripts/ten41.py} and the individual depth counts
+in \texttt{receipts/h10/}.
+
+\subsection*{Two consequences of the sharper deficiency test}
+Write $\Delta$ for the maximum degree of $G$. Since $f+|L_0|$
+is even and $x\ge\Delta-4$, Lemmas~\ref{peel} and~\ref{sharp}
+give $n\ge3h+\Delta+c$, with $c=4,6,8$ for $h\ge11,16,21$,
+respectively. For instance at $h\ge21$ the contribution
+$f+|L_0|$ is at least 12.
+
+If a nonempty set of $t\le n-24$ cubic vertices spans $e$ edges,
+removing it deletes $3t-e$ edges. Lemma~\ref{sharp} on the
+remaining graph gives $m+e+12\le2n+t$. In particular, if
+$m=2n-11$, every cycle contained in $L$ has length at least $n-23$.
+
+\newpage
+\section{Sharper bounds}
+\begin{lemma}\label{sharp}
+For a 2-degenerate graph without cycles of lengths $4,8,16$,
+we have $\eta\ge11$ at orders at least 21 and $\eta\ge12$ at
+orders at least 24.
+\end{lemma}
+\begin{proof}
+Repeat the deletion test of Lemma~\ref{peel} with cap 11, also
+forbidding paths of length 14 between the proposed neighbours.
+Break ties in the minimum signature by a further invariant. Starting
+with degrees as colours, replace each colour by the rank, from zero
+and without splitting ties, of
+\[
+ 2^{58}c(v)+\sum_{w\sim v}4^{c(w)} .
+\]
+Stop after five rounds or when all colours differ. At most 25
+vertices are used, so the labels fit in 64 bits. The rank is an
+invariant even if two different multisets give the same sum.
+Take the least colour amongst the tied candidates. Keep all ties.
+As before we can skip a repeated full matrix. A second run takes the
+lexicographically greatest nonincreasing neighbour-degree list at
+minimum degree, then the greatest colour.
+
+Both searches give zero at order 21 for $\eta\le10$ and at order 24
+for $\eta\le11$. For comparison the counts at order 23 with
+$\eta=11$ are 624 and 646. They count retained labelled states,
+which depend on the ordering. Deletion gives the result.
+\end{proof}
+Applying Lemma~\ref{sharp} to $G-v$ for $v\in L$ gives
+$m-3\le2(n-1)-12$. Thus $m\le2n-11$, or equivalently $h+x\le n-22$.
+
+\subsection*{Excluding the case $s=10$}
+Here $8\le h\le20$ by $n\ge32$ and Lemma~\ref{sharp} applied to $J$.
+Use the first deletion rule above. Reject any partial graph $F$ for
+which $\eta(F)+\sum_v\max(0,d_F(v)-4)>10$, since both summands
+are nondecreasing under extension and their final sum is at most
+$f+x$. Complete the degrees as in Sections 3 and 4.
+Within each group of interchangeable vertices the used vertices
+form an initial segment. Indeed an unused first endpoint in such a
+group is always the first unused one, and the rule for the second
+endpoint preserves this property.
+
+\newpage
+For $h\le17$ one additional test is applied. Suppose the second
+endpoint $v$ of a proposed edge $uv$ is unused in $L_1$. It must
+later be joined to some other unfinished vertex $w$ in $L$, distinct
+from $u,v$. In the initial bipartite graph there can be no simple
+path of length two, six or fourteen from $u$ to $w$. Otherwise,
+since $v$ has degree one there, the path avoids $v$ and closes
+a forbidden cycle with $uv,vw$. If no such $w$ is available,
+skip this edge. At the three largest orders the program uses
+128-bit masks and omits this test.
+
+The following counts sum the disjoint residue classes of the
+zero-based assignment number. No limit on the number of states
+is imposed in the replay.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$h$ & $n$ & Parts & Assignments & Calls\\
+\midrule
+8&34&8&13,658&57,967,510\\
+9&37&8&29,308&89,689,842\\
+10&40&8&46,634&98,187,885\\
+11&43&7&74,824&93,357,090\\
+12&46&5&81,680&74,506,088\\
+13&49&3&67,663&51,102,219\\
+14&52&2&54,654&33,094,093\\
+15&55&1&46,233&23,675,848\\
+16&58&1&36,178&15,545,586\\
+17&61&1&20,725&6,581,763\\
+18&64&1&6,035&7,587,254\\
+19&67&1&760&573,121\\
+20&70&1&24&11,656\\
+\midrule
+Total&&47&478,376&551,879,955\\
+\bottomrule
+\end{tabular}
+\end{center}
+No completion survives, so $n\ge3h+11$. In addition, for $h\ge21$,
+Lemma~\ref{sharp} gives $s\ge11$. Equality would force $x=0$,
+contrary to parity. Hence $n\ge3h+12$ in that range.
+At order 41, combining the general bound with Section~4 yields
+$h\le9$ and $|L|\ge32$.
+
+\section*{Data and Code Availability}
+Source code, papers, Lean lemmas, and receipts are archived at\\
+\url{https://github.com/aaddbda/erdos64-cycles-bounds-lean}\\
+(Zenodo DOI placeholder: \texttt{10.5281/zenodo.PENDING}).
+Run \texttt{scripts/structure.py} and \texttt{scripts/sharp.py}.
+The directory \texttt{receipts/} contains both logs and the individual depth profiles.
+The proof relies on the stated reductions and C++ enumeration.
+AI assistants contributed to the argument, drafting and code.
+\begin{thebibliography}{3}\small\raggedright
+\bibitem{p64} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
+\bibitem{dd} G. Ducoffe and B. Dumitru, \emph{Towards a more structured search for
+Erd\H{o}s--Gy\'arf\'as counter-examples}, \href{https://arxiv.org/abs/2609.28594}{arXiv:2609.28594} (2026).
+\bibitem{cert} W. Ke, \emph{Power-of-Two Cycles Through Order 31},
+accompanying certificate and previous order-27 computation (2026).
+\end{thebibliography}
+\end{document}

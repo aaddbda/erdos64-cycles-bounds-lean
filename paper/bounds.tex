@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries Power-of-Two Cycles Through Order 31\\
+\large A mixed finite certificate for Erd\H{o}s problem 64}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonempty finite simple graph on at most 31 vertices with
+minimum degree at least three contains a cycle of length 4, 8 or 16.
+This independently reproduces part of the range through 40 reported
+by Ducoffe and Dumitru. We extend our finite check through order 27 by a partition into 156
+cases. The 140 cases of maximum degree at least five have checked
+DRAT refutations. The other 16 cases are exhausted by expanding
+adjacency rows. A second partition of the order-31 row search gives
+the same terminal counts. This is a computational lower bound on
+the order of a possible counterexample.
+\end{abstract}
+
+\section{Reduction}
+Problem 64 \cite{p64} asks for a cycle of power-of-two length in every
+nonempty finite simple graph of minimum degree at least three. Cycles
+need not be induced. Garcia \cite{garcia} treats orders through 23
+using just 4 and 8. Ducoffe and Dumitru \cite[Theorem 5.1]{dd}
+report verification through 40, implying a lower bound of 41.
+They credit Balaji \cite{bal} with the earlier check through 31.
+Here we give a separate certificate for that range.
+The archive includes our prior finite proof through
+27 \cite{prev}. That proof uses 277 DRAT refutations, including the
+smaller orders as a regression test.
+
+\begin{theorem}
+A counterexample to problem 64 has at least 32 vertices.
+\end{theorem}
+Suppose otherwise and take a smallest counterexample. Its order
+$n$ is in $[28,31]$. Delete edges joining vertices both of degree
+at least four until none remain. This preserves the minimum-degree
+condition and cannot create cycles. The resulting graph is connected,
+since otherwise any component is a smaller counterexample.
+
+Choose a labelling maximizing the upper triangle of its adjacency
+matrix read in row order, with one preferred to zero. Row zero starts
+with $d$ ones for $d$ the maximum degree. Vertex zero has $d$
+neighbours of degree three. They induce a matching of size $a$ since
+two with a common neighbour other than zero would give a 4-cycle.
+
+\newpage
+Lexicographic maximality puts the matched pairs first, in the order
+$(1,2),\ldots,(2a-1,2a)$. As long as a matched pair remains,
+it can be placed in the next two positions for a leading one in
+the next row. The outside neighbours of these $d$ parents are
+disjoint by the same 4-cycle argument. They occupy consecutive
+blocks in parent order, one child per matched parent, two for
+each unmatched parent. Indeed among the as yet unused vertices
+every earlier bit agrees. Thus the first $d+1$ rows are fixed and
+the possible triples are covered by
+\[
+ 3\le d\le\lfloor(n-1)/2\rfloor,\quad 0\le2a\le d,\quad
+ 1+3d-2a\le n,\qquad d=3\ \Longrightarrow\ 2\mid n .
+\]
+For $a=0$ no maximum-degree vertex lies in a triangle. Otherwise
+re-rooting there would give a strictly better word.
+
+\section{Maximum degrees three and four}
+The program \texttt{scripts/rows.cpp} starts just after the fixed rows.
+At a recursive state $(i,e)$ all rows before $i$ are complete. Exactly
+the vertices in $[0,e)$ have been discovered. Previously discovered
+vertices have a first parent, the vertex whose row discovered them.
+If $i=e<n$ the branch is disconnected. Otherwise, to finish row
+$i<e$, choose a final degree in $[3,d]$ and add a subset of eligible
+edges to vertices in $(i,e)$ together with an initial segment of
+the undiscovered vertices. Their earlier incident bits are all zero,
+so taking the initial segment is forced by maximality. This enumerates
+every possible canonical extension.
+
+Enforce upper degrees and the ban on adjacent vertices of degree
+at least four. A neighbour of a completed high-degree vertex must
+finish with degree three. A row that is to finish high can only
+attach to an existing vertex with current degree below three.
+For $a=0$ forbid triangles at vertices finishing at the maximum
+degree whenever detected.
+
+A new edge to a discovered vertex cannot close a simple path of
+length three or seven. Two new edges of the same row cannot connect
+endpoints of a simple path of length two or six avoiding the row
+vertex. These tests detect all newly formed 4- and 8-cycles, since
+such a cycle uses either one or two new incident edges. A newly
+discovered vertex has only one edge at that step.
+
+\newpage
+Three additional tests reduce the search.
+\begin{enumerate}
+\item Consecutive candidate columns agreeing in all earlier rows
+must have nonincreasing bits in this row. Otherwise their exchange
+improves the word.
+\item Compare completed sibling rows by the transposition of their
+vertices, omitting the two diagonal positions. The first difference
+in common column order must favour the earlier vertex. The earlier
+positions of the exchanged bit pairs occur in precisely that order.
+\item At selected depths put zeros in every unbuilt entry. Try
+permutations fixing vertex zero. Starting with the root and the
+remaining vertices in separate ordered cells, choose the next label
+from the first cell. Split each remaining cell into neighbours
+followed by non-neighbours of the chosen vertex. This constructs
+a possible permuted prefix. If a prefix ending within the completed
+rows wins strictly, prune. The permuted partial word can only
+increase on adding edges, and the completed input prefix cannot
+change. Missing a winning permutation only increases the search.
+\end{enumerate}
+At $i=e=n$ run depth-first searches for a simple 16-cycle. For each
+possible minimum vertex require every subsequent vertex to be larger
+than that minimum, prohibit repeats and check the closing edge.
+A surviving graph would cause a nonzero exit with its adjacency
+masks. No such exit occurs.
+
+\section{Maximum degree at least five}
+We use a Boolean variable for each unordered pair in lexicographic
+order, substituting the fixed bits. Each outside row has unary
+prefix flags $F_j$ for at least $j$ true free bits. On reading $x$
+the new flags satisfy $F'_j\leftrightarrow F_j\lor(x\land F_{j-1})$.
+Start with $F_0$ true and positive flags false. Keep thresholds
+through $d+1$ minus the fixed degree. Require degree in $[3,d]$
+and prevent adjacent vertices both reaching four. For each four-set
+include the three 4-cycle clauses.
+
+For every transposition use the row comparison above. Also exchange
+partners, matched blocks or unmatched parents, carrying the children
+along. Each such permutation preserves the fixed prefix. Compare the
+outside upper triangle through the first moved outside row, including
+every changed bit in earlier rows whose column moves.
+
+\newpage
+For bits $l,r$ being compared require $w\lor l\lor\neg r$ with $w$
+the preceding win flag, initially false. The next flag may be true
+only if $w\lor(l\land\neg r)$. The actual strict prefix wins give
+valid values for every maximal labelling. The separate audit in
+\texttt{scripts/base64.py} checks the permutations and reconstructs
+the permitted clause sets using the full pair order.
+
+Incremental SAT search supplies lists of forbidden cycles. Every
+list entry, including any reused during discovery, is checked as a
+connected simple 2-regular edge set of order 8 or 16. The disjunction
+of its negated edges is valid independently of how the cycle was
+found. The final formula needs only a subset of these cycle clauses.
+Each final refutation is checked by \texttt{drat-trim} and replayed
+from the archived proof and reconstructed formula.
+
+\section{Coverage and checks}
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Row cases & Calls & Terminal graphs & DRAT cases & Proof bytes\\
+\midrule
+28&5&40,184,831&33,288&31&51,933,259\\
+29&3&158,383,371&80,971&34&90,653,865\\
+30&5&1,053,408,916&681,834&36&176,179,028\\
+31&3&5,368,194,643&2,370,666&39&355,751,809\\
+\midrule
+Total&16&6,620,171,761&3,166,759&140&674,517,961\\
+\bottomrule
+\end{tabular}
+\end{center}
+Calls and terminals refer to the unpartitioned row search and count
+labellings. Replays match all counts through order 30. For order 31
+a second run partitions prefixes two rows beyond the initial
+discovered block into 12 residue classes per case. Every terminal
+lies beyond this depth. Their sums match the full run in each case.
+Dropping the 16-cycle test yields a cubic 24-vertex control.
+Independent enumeration of pairs of paths with disjoint interiors
+confirms absence of 4- and 8-cycles and presence of a 16-cycle.
+
+\section*{Data and Code Availability}
+Source code, papers, Lean lemmas, and audit receipts are archived at\\
+\url{https://github.com/aaddbda/erdos64-cycles-bounds-lean}\\
+(compressed DRAT proof files archived separately due to size;
+Zenodo DOI placeholder: \texttt{10.5281/zenodo.PENDING}).
+The row proof depends on the enumeration program. The DRAT proofs certify the
+formulas after the graph reductions. AI assistants helped with the
+analysis, code and drafting.
+
+\begin{thebibliography}{5}\small\raggedright
+\bibitem{p64} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
+\bibitem{garcia} D. Garcia, \emph{Small graphs without power-of-two cycles},
+\href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686} (2026).
+\bibitem{dd} G. Ducoffe and B. Dumitru, \emph{Towards a more structured search for
+Erd\H{o}s--Gy\'arf\'as counter-examples}, \href{https://arxiv.org/abs/2609.28594}{arXiv:2609.28594} (2026).
+\bibitem{bal} A. Balaji, \emph{Verifying the Erd\H{o}s--Gy\'arf\'as Conjecture
+up to 31 Vertices with SAT Modulo Symmetries}, \href{https://doi.org/10.5281/zenodo.21190438}{Zenodo (2026)}.
+\bibitem{prev} W. Ke, \emph{Power-of-Two Cycles Through Order 27},
+accompanying note and certificates in \texttt{previous27/} (2026).
+\end{thebibliography}
+\end{document}

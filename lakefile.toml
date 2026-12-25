@@ -1,0 +1,6 @@
+name = "Sharp"
+version = "1.0.0"
+defaultTargets = ["Sharp"]
+
+[[lean_lib]]
+name = "Sharp"

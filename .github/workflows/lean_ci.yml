@@ -1,0 +1,58 @@
+name: Verify lightweight artifacts and Lean lemmas
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify checksums and lightweight audits
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          (cd previous27 && sha256sum -c SHA256SUMS.txt)
+          python3 -B scripts/audit.py
+          python3 -B scripts/sharp.py --summary | cmp - receipts/sharp.log
+          python3 -B scripts/ten41.py --summary | cmp - receipts/ten41.log
+          python3 -B scripts/defect.py --summary | cmp - receipts/defect.log
+      - name: Compile C++17 enumerators and replay octagon & order-24 control
+        run: |
+          set -euo pipefail
+          for f in scripts/*.cpp; do
+            ! grep -rn "std::fabsl" "$f"
+            g++ -O3 -std=c++17 -pthread -Wall -Wextra -fsyntax-only "$f"
+          done
+          cd previous27
+          g++ -O3 -std=c++17 -pthread -Wall -Wextra -Werror scripts/octagon.cpp -o /tmp/octagon
+          /tmp/octagon | cmp - receipts/octagon.log
+          python3 -B scripts/octagon.py
+          python3 -B scripts/control64.py
+
+  lean-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+      - name: Check all exported declarations
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build 2>&1 | tee receipts/lean_build.log
+          lake env lean verify_axioms.lean 2>&1 | tee receipts/lean_axioms.log
+          python3 -B scripts/audit.py
