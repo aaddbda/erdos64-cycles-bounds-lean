@@ -15,7 +15,7 @@
 \small East China University of Science and Technology, Shanghai, China\\
 \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
 \enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
-\date{Preprint --- December 25, 2026}
+\date{Technical Note --- December 25, 2026}
 \title{\color{ink}\bfseries Power-of-Two Cycles Through Order 31\\
 \large A mixed finite certificate for Erd\H{o}s problem 64}
 \begin{document}
@@ -31,6 +31,10 @@ adjacency rows. A second partition of the order-31 row search gives
 the same terminal counts. This is a computational lower bound on
 the order of a possible counterexample.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Erd\H{o}s--Gy\'arf\'as conjecture; power-of-two cycles; finite certificate; DRAT proof.
+
+\noindent\textbf{MSC 2020:} 05C38, 05C35, 68V20.
 
 \section{Reduction}
 Problem 64 \cite{p64} asks for a cycle of power-of-two length in every
@@ -193,7 +197,8 @@ The row proof depends on the enumeration program. The DRAT proofs certify the
 formulas after the graph reductions. AI assistants helped with the
 analysis, code and drafting.
 
-\begin{thebibliography}{5}\small\raggedright
+\begin{thebibliography}{5}
+\small\setlength{\itemsep}{0pt}\raggedright
 \bibitem{p64} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
 \bibitem{garcia} D. Garcia, \emph{Small graphs without power-of-two cycles},
 \href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686} (2026).
@@ -202,6 +207,8 @@ Erd\H{o}s--Gy\'arf\'as counter-examples}, \href{https://arxiv.org/abs/2609.28594
 \bibitem{bal} A. Balaji, \emph{Verifying the Erd\H{o}s--Gy\'arf\'as Conjecture
 up to 31 Vertices with SAT Modulo Symmetries}, \href{https://doi.org/10.5281/zenodo.21190438}{Zenodo (2026)}.
 \bibitem{prev} W. Ke, \emph{Power-of-Two Cycles Through Order 27},
-accompanying note and certificates in \texttt{previous27/} (2026).
+in \texttt{erdos64-cycles-bounds-lean} (\texttt{v1.0.0}),
+\texttt{previous27/paper/finite\_checks.pdf},
+Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25626237}
 \end{thebibliography}
 \end{document}

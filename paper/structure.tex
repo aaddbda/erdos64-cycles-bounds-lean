@@ -15,7 +15,7 @@
 \small East China University of Science and Technology, Shanghai, China\\
 \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
 \enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
-\date{Preprint --- December 25, 2026}
+\date{Technical Note --- December 25, 2026}
 \title{\color{ink}\bfseries Cubic Vertices in a Smallest Counterexample\\
 \large Two bounds for the Erd\H{o}s--Gy\'arf\'as problem}
 \begin{document}
@@ -32,6 +32,10 @@ degree-three vertices. The checks use exact integer arithmetic.
 An additional computation at order 41 shows that at least 32 vertices
 would have degree three in a smallest counterexample of this order.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Erd\H{o}s--Gy\'arf\'as conjecture; power-of-two cycles; cubic vertices; minimum counterexample.
+
+\noindent\textbf{MSC 2020:} 05C38, 05C35, 68V20.
 
 \section{Statement and minimality}
 We use finite nonempty simple undirected graphs. Cycles need not
@@ -302,11 +306,14 @@ Run \texttt{scripts/structure.py} and \texttt{scripts/sharp.py}.
 The directory \texttt{receipts/} contains both logs and the individual depth profiles.
 The proof relies on the stated reductions and C++ enumeration.
 AI assistants contributed to the argument, drafting and code.
-\begin{thebibliography}{3}\small\raggedright
+\begin{thebibliography}{3}
+\small\setlength{\itemsep}{0pt}\raggedright
 \bibitem{p64} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
 \bibitem{dd} G. Ducoffe and B. Dumitru, \emph{Towards a more structured search for
 Erd\H{o}s--Gy\'arf\'as counter-examples}, \href{https://arxiv.org/abs/2609.28594}{arXiv:2609.28594} (2026).
 \bibitem{cert} W. Ke, \emph{Power-of-Two Cycles Through Order 31},
-accompanying certificate and previous order-27 computation (2026).
+in \texttt{erdos64-cycles-bounds-lean} (\texttt{v1.0.0}),
+\texttt{paper/bounds.pdf} (with order-27 archive in \texttt{previous27/}),
+Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25626237}
 \end{thebibliography}
 \end{document}

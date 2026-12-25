@@ -424,7 +424,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 ] [2]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-45.
+49.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -436,4 +436,4 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package rerunfilecheck Info: File `finite_checks.out' has not changed.
 (rerunfilecheck)             Checksum: 5E0EF3C1FC5A08A11B5776042AD7061C;999.
  )
-Output written on finite_checks.xdv (4 pages, 19872 bytes).
+Output written on finite_checks.xdv (4 pages, 20084 bytes).

@@ -15,7 +15,7 @@
 \small East China University of Science and Technology, Shanghai, China\\
 \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
 \enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
-\date{Preprint --- December 25, 2026}
+\date{Technical Note --- December 25, 2026}
 \title{\color{ink}\bfseries Counterexamples with a Cut Vertex\\
 \large The one-exception variant of the Erd\H{o}s--Gy\'arf\'as problem}
 \begin{document}
@@ -30,8 +30,12 @@ conditions imposed by a cut vertex in a graph of minimum possible
 counterexample order. These bounds concern restricted classes.
 \end{abstract}
 
+\noindent\textbf{Keywords:} Erd\H{o}s--Gy\'arf\'as conjecture; power-of-two cycles; cut vertex; bridge; rooted enumeration.
+
+\noindent\textbf{MSC 2020:} 05C38, 05C35, 68V20.
+
 \section{One exceptional vertex}
-A counterexample to the original problem \cite{eg} is a nonempty
+A counterexample to the original problem \cite{p64} is a nonempty
 finite simple graph of minimum degree at least three without a cycle
 of length a power of two. Cycles need not be induced.
 Call a graph \emph{exceptional} if it avoids the same lengths, has a
@@ -165,11 +169,14 @@ See \texttt{scripts/defect.cpp}, \texttt{scripts/defect.py} and
 \texttt{receipts/defect.json}. The proof uses C++ enumeration.
 AI assistants helped with the proof, verification code and drafting.
 
-\begin{thebibliography}{3}\small\raggedright
-\bibitem{eg} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
+\begin{thebibliography}{3}
+\small\setlength{\itemsep}{0pt}\raggedright
+\bibitem{p64} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/64}{Problem 64}.
 \bibitem{dd} G. Ducoffe and B. Dumitru, \emph{Towards a more structured search for
 Erd\H{o}s--Gy\'arf\'as counter-examples}, \href{https://arxiv.org/abs/2609.28594}{arXiv:2609.28594} (2026).
 \bibitem{old} W. Ke, \emph{Power-of-Two Cycles Through Order 27},
-accompanying note and 277 refutations in \texttt{previous27/} (2026).
+in \texttt{erdos64-cycles-bounds-lean} (\texttt{v1.0.0}),
+\texttt{previous27/paper/finite\_checks.pdf} (277 refutations),
+Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25626237}
 \end{thebibliography}
 \end{document}
